@@ -1,0 +1,955 @@
+
+/* =========================================
+   STEPHEN AMUZU KAFUI
+   A JOURNEY STILL UNFOLDING
+   BIOGRAPHY WEBSITE DESIGN
+========================================= */
+
+
+/* 1. DESIGN VARIABLES */
+
+:root {
+    --primary: #292923;
+    --primary-light: #594b40;
+    --secondary: #eee3d5;
+    --accent: #a65d45;
+    --accent-dark: #81432f;
+    --background: #f1e9dc;
+    --surface: #fffaf3;
+    --text: #292923;
+    --muted: #71685e;
+    --border: #dfd2c2;
+    --shadow: 0 8px 25px rgba(41, 41, 35, 0.08);
+    --radius: 12px;
+}
+
+
+/* 2. DARK MODE COLOUR VARIABLES */
+
+[data-theme="dark"] {
+    --primary: #f0e5d8;
+    --primary-light: #d6c2ad;
+    --secondary: #34312e;
+    --accent: #d58a6d;
+    --accent-dark: #b96c50;
+    --background: #211f1d;
+    --surface: #2b2825;
+    --text: #eee6de;
+    --muted: #c0b4a8;
+    --border: #49413b;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* 3. GENERAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-wrap: break-word;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+section {
+    scroll-margin-top: 90px;
+}
+
+
+/* 4. TYPOGRAPHY */
+
+h1, h2, h3, h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--primary);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(2.3rem, 5vw, 4rem);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+h3 {
+    font-size: 1.35rem;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+strong, b {
+    color: var(--primary);
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    margin: 12px 0 20px;
+}
+
+.section-intro {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.9;
+}
+
+
+/* 5. NAVIGATION BAR */
+
+.navbar {
+    position: relative;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 12px rgba(41, 41, 35, 0.04);
+}
+
+.logo {
+    color: var(--primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    font-size: 0.92rem;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-weight: 600;
+    transition: color 0.25s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-links a[aria-current="page"] {
+    color: var(--accent);
+}
+
+.menu-toggle {
+    display: none;
+    padding: 5px 10px;
+    color: var(--primary);
+    background: transparent;
+    border: none;
+    font-size: 1.7rem;
+}
+
+
+/* 6. BUTTONS */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 25px;
+    background: var(--accent);
+    color: #ffffff;
+    border: 2px solid var(--accent);
+    border-radius: 7px;
+    font-size: 0.92rem;
+    font-weight: bold;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.btn:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--accent);
+}
+
+.btn-outline:hover {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+
+/* 7. GENERAL SECTIONS */
+
+.section {
+    padding: 75px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section:nth-of-type(even) {
+    background: var(--surface);
+}
+
+
+/* 8. HOMEPAGE HERO AREA */
+
+.hero {
+    padding: 90px 0;
+    background: linear-gradient(135deg, #e9ddce, #fffaf3);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero p {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+.hero h1 {
+    margin: 15px 0 20px;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+
+/* 9. CONTENT CARDS */
+
+.interest-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.interest-list article,
+.card {
+    min-width: 0;
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.interest-list article:hover,
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(41, 41, 35, 0.12);
+}
+
+.interest-list h3,
+.card h3 {
+    margin-bottom: 12px;
+    color: var(--primary);
+}
+
+.interest-list p,
+.card p {
+    color: var(--muted);
+}
+
+
+/* 10. LISTS */
+
+.container ul,
+.container ol {
+    margin: 18px 0 22px 25px;
+    color: var(--muted);
+}
+
+.container li {
+    padding: 5px 0;
+}
+
+
+/* 11. EDUCATIONAL TABLE */
+
+.education-table {
+    width: 100%;
+    margin: 35px 0;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.education-table table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+}
+
+.education-table caption {
+    padding: 18px;
+    color: var(--primary);
+    font-size: 1.05rem;
+    font-weight: bold;
+    text-align: left;
+}
+
+.education-table th,
+.education-table td {
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.education-table th {
+    background: var(--primary);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.education-table tbody tr:nth-child(even) {
+    background: var(--secondary);
+}
+
+.education-table tbody tr:hover {
+    background: #e9ddce;
+}
+
+
+/* 12. QUOTATIONS */
+
+blockquote {
+    margin: 35px 0;
+    padding: 25px 30px;
+    background: var(--secondary);
+    border-left: 5px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--primary);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+blockquote footer {
+    margin-top: 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.85rem;
+    font-style: normal;
+    color: var(--muted);
+}
+
+
+/* 13. IMAGES AND FIGURES */
+
+figure {
+    margin: 25px 0;
+}
+
+figure img {
+    border-radius: var(--radius);
+}
+
+figcaption {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+
+/* 14. FOOTER */
+
+.footer {
+    padding: 35px 5%;
+    background: var(--primary);
+    color: #ffffff;
+    text-align: center;
+    font-size: 0.88rem;
+}
+
+.footer p {
+    margin-bottom: 5px;
+}
+
+.footer a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+/* 15. ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--accent);
+    color: #ffffff;
+}
+
+
+/* 16. TABLET RESPONSIVENESS */
+
+@media (max-width: 900px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        padding: 17px 4%;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .interest-list {
+        gap: 18px;
+    }
+}
+
+
+/* 17. MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 22px 0 8px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .interest-list {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .section-intro {
+        font-size: 0.96rem;
+    }
+
+    .hero-buttons {
+        gap: 12px;
+    }
+
+    blockquote {
+        padding: 20px;
+        font-size: 1.05rem;
+    }
+}
+
+
+/* 18. SMALL MOBILE SCREENS */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .navbar {
+        padding: 15px 4%;
+    }
+
+    .logo {
+        font-size: 1.05rem;
+    }
+
+    .hero {
+        padding: 45px 0;
+    }
+
+    .section {
+        padding: 42px 0;
+    }
+
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .interest-list article,
+    .card {
+        padding: 21px;
+    }
+
+    .education-table th,
+    .education-table td {
+        padding: 12px;
+    }
+}
+
+
+/* 19. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* 20. HOMEPAGE HERO AND PORTRAIT AREA */
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.hero-content {
+    min-width: 0;
+}
+
+.portrait-placeholder {
+    width: 100%;
+    max-width: 360px;
+    justify-self: end;
+    text-align: center;
+}
+
+.portrait-placeholder-inner {
+    min-height: 440px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px dashed var(--accent);
+    color: var(--muted);
+}
+
+.portrait-initials {
+    font-size: 4rem;
+    color: var(--accent);
+    letter-spacing: 8px;
+    font-weight: bold;
+}
+
+.portrait-placeholder-inner p {
+    font-family: Arial, sans-serif;
+    font-size: 0.95rem;
+}
+
+.portrait-placeholder-inner small {
+    font-family: Arial, sans-serif;
+    color: var(--accent);
+}
+
+
+/* MOBILE PORTRAIT LAYOUT */
+
+@media (max-width: 768px) {
+
+    .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .portrait-placeholder {
+        justify-self: center;
+        max-width: 320px;
+    }
+
+    .portrait-placeholder-inner {
+        min-height: 380px;
+    }
+}
+
+
+/* 21. ACTUAL PROFILE PHOTOGRAPH */
+
+.portrait-placeholder {
+    width: 100%;
+    max-width: 360px;
+    justify-self: end;
+    text-align: center;
+}
+
+.portrait-placeholder img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 8px;
+    border: 6px solid var(--surface);
+    box-shadow: 0 12px 30px rgba(41, 41, 35, 0.15);
+}
+
+.portrait-placeholder figcaption {
+    margin-top: 14px;
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+
+/* MOBILE POSITIONING */
+
+@media (max-width: 768px) {
+
+    .portrait-placeholder {
+        justify-self: center;
+        max-width: 320px;
+    }
+
+    .portrait-placeholder img {
+        height: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .portrait-placeholder {
+        max-width: 280px;
+    }
+
+    .portrait-placeholder img {
+        height: 360px;
+    }
+}
+
+
+/* 22. BACK TO TOP BUTTON */
+
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 1.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(41, 41, 35, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(15px);
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease;
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--accent-dark);
+    transform: translateY(-4px);
+}
+
+.back-to-top:focus-visible {
+    outline: 3px solid var(--accent-dark);
+    outline-offset: 4px;
+}
+
+
+/* MOBILE BACK TO TOP POSITIONING */
+
+@media (max-width: 480px) {
+
+    .back-to-top {
+        right: 18px;
+        bottom: 18px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+/* 23. HAND POINTER FOR CLICKABLE ELEMENTS */
+
+a,
+button,
+.btn,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+select,
+label {
+    cursor: pointer;
+}
+
+
+/* 24. GLOBAL HAND POINTER */
+
+html,
+body,
+a,
+button,
+.btn,
+.back-to-top,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+select,
+label {
+    cursor: pointer !important;
+}
+
+
+/* 25. DARK MODE HERO BACKGROUND */
+
+[data-theme="dark"] .hero {
+    background: linear-gradient(135deg, #302a26, #211f1d);
+}
+
+
+/* DARK MODE TABLE */
+
+[data-theme="dark"] .education-table tbody tr:nth-child(even) {
+    background: #34312e;
+}
+
+[data-theme="dark"] .education-table tbody tr:hover {
+    background: #413a35;
+}
+
+
+/* DARK MODE BUTTONS */
+
+[data-theme="dark"] .btn-outline {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+[data-theme="dark"] .btn-outline:hover {
+    background: var(--accent);
+    color: #211f1d;
+}
+
+
+/* DARK MODE PORTRAIT */
+
+[data-theme="dark"] .portrait-placeholder img {
+    border-color: var(--surface);
+}
+
+
+/* 26. SMOOTH THEME TRANSITION */
+
+body,
+.navbar,
+.section,
+.card,
+.interest-list article,
+.education-table,
+blockquote,
+.hero {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* =========================================
+   DARK AND LIGHT MODE BUTTON
+========================================= */
+
+.theme-toggle {
+    padding: 9px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: bold;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* MOBILE THEME BUTTON */
+@media (max-width: 768px) {
+    .theme-toggle {
+        margin-top: 10px;
+    }
+}
+
+
+/* =========================================
+   DARK MODE TABLE AND FOOTER TEXT FIX
+========================================= */
+
+/* TABLE HEADINGS */
+[data-theme="dark"] table th {
+    background-color: #49413b;
+    color: #ffffff;
+}
+
+/* TABLE CONTENT */
+[data-theme="dark"] table td {
+    color: var(--text);
+    background-color: var(--surface);
+}
+
+/* ALTERNATE TABLE ROWS */
+[data-theme="dark"] table tbody tr:nth-child(even) td {
+    background-color: #34312e;
+}
+
+/* TABLE BORDERS */
+[data-theme="dark"] table th,
+[data-theme="dark"] table td {
+    border-color: var(--border);
+}
+
+/* TABLE HOVER */
+[data-theme="dark"] table tbody tr:hover td {
+    background-color: #49413b;
+    color: #ffffff;
+}
+
+/* FOOTER TEXT ON ALL PAGES */
+[data-theme="dark"] footer,
+[data-theme="dark"] footer p,
+[data-theme="dark"] footer a,
+[data-theme="dark"] footer h2,
+[data-theme="dark"] footer h3 {
+    color: var(--text);
+}
+
+/* FOOTER BACKGROUND */
+[data-theme="dark"] footer {
+    background-color: #211f1d;
+}
+
+
+/* =========================================
+   INSTITUTION AND YEAR/PERIOD TABLE CELLS
+========================================= */
+
+[data-theme="dark"] table td:nth-child(2),
+[data-theme="dark"] table td:nth-child(3) {
+    background-color: #eee3d5;
+    color: #292923;
+}
